@@ -108,16 +108,7 @@ window.CARDAPIO = {
         { id: "portuguesa", nome: "Portuguesa", desc: "Mussarela, presunto, ovos, cebola, ervilha, azeitonas e orégano.", selos: [], base: "tomate", cobertura: ["presunto", "ovo", "cebola", "azeitona", "ervilha"] },
         { id: "mussarela", nome: "Mussarela", desc: "Molho de tomate artesanal, muita mussarela, rodelas de tomate e orégano.", selos: ["Vegetariana"], base: "tomate", cobertura: ["tomate", "azeitona"] },
         { id: "marguerita", nome: "Marguerita", desc: "Mussarela, tomate fresco, manjericão e um fio de azeite.", selos: ["Vegetariana"], base: "tomate", cobertura: ["tomate", "manjericao"] },
-        { id: "milho-bacon", nome: "Milho com Bacon", desc: "Mussarela, milho verde, bacon crocante e orégano.", selos: [], base: "tomate", cobertura: ["milho", "bacon"] },
-        { id: "napolitana", nome: "Napolitana", desc: "Mussarela, tomate, parmesão ralado e manjericão.", selos: ["Vegetariana"], base: "tomate", cobertura: ["tomate", "parmesao", "manjericao"] },
-        { id: "atum", nome: "Atum", desc: "Mussarela, atum sólido, cebola roxa e azeitonas.", selos: [], base: "tomate", cobertura: ["atum", "cebola", "azeitona"] },
-        { id: "baiana", nome: "Baiana", desc: "Calabresa moída apimentada, ovos, cebola, pimenta e mussarela.", selos: ["Picante"], base: "tomate", cobertura: ["calabresa-moida", "ovo", "pimenta"] },
-        { id: "bacon", nome: "Bacon", desc: "Mussarela coberta de bacon em cubos crocante e orégano.", selos: [], base: "tomate", cobertura: ["bacon"] },
-        { id: "frango-cheddar", nome: "Frango com Cheddar", desc: "Frango desfiado temperado, cheddar cremoso e mussarela.", selos: [], base: "tomate", cobertura: ["frango", "cheddar"] },
-        { id: "toscana", nome: "Toscana", desc: "Calabresa moída, cebola, mussarela e azeitonas.", selos: [], base: "tomate", cobertura: ["calabresa-moida", "cebola", "azeitona"] },
-        { id: "palmito", nome: "Palmito", desc: "Mussarela, palmito em rodelas, tomate e azeitonas.", selos: ["Vegetariana"], base: "tomate", cobertura: ["palmito", "tomate", "azeitona"] },
-        { id: "alho-oleo", nome: "Alho e Óleo", desc: "Mussarela, alho dourado no azeite e parmesão.", selos: ["Vegetariana"], base: "tomate", cobertura: ["alho", "parmesao"] },
-        { id: "moda-casa", nome: "À Moda da Casa", desc: "Presunto, calabresa, milho, ervilha, ovos e mussarela.", selos: [], base: "tomate", cobertura: ["presunto", "calabresa", "milho", "ervilha", "ovo"] }
+        { id: "milho-bacon", nome: "Milho com Bacon", desc: "Mussarela, milho verde, bacon crocante e orégano.", selos: [], base: "tomate", cobertura: ["milho", "bacon"] }
       ]
     },
     {
@@ -130,18 +121,8 @@ window.CARDAPIO = {
       itens: [
         { id: "carne-sol", nome: "Carne de Sol com Coalho", desc: "Carne de sol desfiada na manteiga de garrafa, queijo coalho, cebola roxa e cheiro-verde.", selos: ["Sabor da região"], base: "tomate", cobertura: ["carne-sol", "coalho", "cebola", "cheiro-verde"] },
         { id: "quatro-queijos", nome: "Quatro Queijos", desc: "Mussarela, provolone, parmesão e Catupiry.", selos: ["Vegetariana"], base: "branca", cobertura: ["catupiry", "parmesao", "provolone"] },
-        { id: "lombo-cream", nome: "Lombo com Cream Cheese", desc: "Lombo canadense, cream cheese, mussarela e cebola caramelizada.", selos: [], base: "tomate", cobertura: ["lombo", "catupiry", "cebola"] },
-        { id: "strogonoff", nome: "Strogonoff de Frango", desc: "Strogonoff cremoso de frango, mussarela e batata palha.", selos: ["Nova"], base: "branca", cobertura: ["frango", "champignon", "batata-palha"] },
-        { id: "pepperoni", nome: "Pepperoni", desc: "Mussarela e generosas fatias de pepperoni levemente picante.", selos: ["Picante"], base: "tomate", cobertura: ["pepperoni"] },
         { id: "especial-carneiros", nome: "Especial Carneiros", desc: "A da casa: calabresa, bacon, frango, milho, Catupiry e mussarela.", selos: ["Da casa"], base: "tomate", cobertura: ["calabresa", "bacon", "frango", "milho", "catupiry"] },
-        { id: "brocolis-bacon", nome: "Brócolis com Bacon", desc: "Brócolis refogado no alho, bacon, Catupiry e mussarela.", selos: [], base: "branca", cobertura: ["brocolis", "bacon", "catupiry"] },
-        { id: "frango-pequi", nome: "Frango Caipira com Pequi", desc: "Frango caipira desfiado, pequi, Catupiry e cheiro-verde. Sabor do cerrado.", selos: ["Sabor da região"], base: "tomate", cobertura: ["frango", "pequi", "catupiry", "cheiro-verde"] },
-        { id: "camarao", nome: "Camarão com Catupiry", desc: "Camarão refogado no alho, Catupiry, mussarela e salsinha.", selos: ["Premium"], base: "branca", cobertura: ["camarao", "catupiry", "cheiro-verde"] },
-        { id: "costela-barbecue", nome: "Costela ao Barbecue", desc: "Costela bovina desfiada, molho barbecue, cebola caramelizada e mussarela.", selos: ["Nova"], base: "tomate", cobertura: ["costela", "cebola"] },
-        { id: "picanha-cheddar", nome: "Picanha com Cheddar", desc: "Tiras de picanha, cheddar cremoso, cebola roxa e mussarela.", selos: ["Premium"], base: "tomate", cobertura: ["picanha", "cheddar", "cebola"] },
-        { id: "file-gorgonzola", nome: "Filé com Gorgonzola", desc: "Filé mignon em cubos, gorgonzola, mussarela e champignon.", selos: ["Premium"], base: "branca", cobertura: ["picanha", "gorgonzola", "champignon"] },
-        { id: "vegetariana", nome: "Vegetariana", desc: "Brócolis, palmito, champignon, milho, pimentão, tomate e mussarela.", selos: ["Vegetariana"], base: "tomate", cobertura: ["brocolis", "palmito", "champignon", "milho", "pimentao"] },
-        { id: "nordestina", nome: "Nordestina", desc: "Carne de sol, queijo coalho, banana-da-terra frita e manteiga de garrafa.", selos: ["Sabor da região"], base: "tomate", cobertura: ["carne-sol", "coalho", "banana"] }
+        { id: "frango-pequi", nome: "Frango Caipira com Pequi", desc: "Frango caipira desfiado, pequi, Catupiry e cheiro-verde. Sabor do cerrado.", selos: ["Sabor da região"], base: "tomate", cobertura: ["frango", "pequi", "catupiry", "cheiro-verde"] }
       ]
     },
     {
@@ -154,12 +135,7 @@ window.CARDAPIO = {
       itens: [
         { id: "banana-canela", nome: "Banana com Canela", desc: "Banana, açúcar, canela e leite condensado sobre mussarela.", selos: ["Favorita"], base: "doce", cobertura: ["banana", "canela"] },
         { id: "chocolate-morango", nome: "Chocolate com Morango", desc: "Chocolate ao leite cremoso e morangos frescos.", selos: [], base: "chocolate", cobertura: ["morango"] },
-        { id: "romeu-julieta", nome: "Romeu e Julieta", desc: "Goiabada cremosa com mussarela derretida.", selos: [], base: "doce", cobertura: ["goiabada"] },
-        { id: "prestigio", nome: "Prestígio", desc: "Chocolate ao leite com coco ralado.", selos: [], base: "chocolate", cobertura: ["coco"] },
-        { id: "brigadeiro", nome: "Brigadeiro", desc: "Brigadeiro cremoso com granulado de chocolate.", selos: ["Favorita"], base: "chocolate", cobertura: ["granulado"] },
-        { id: "ninho-nutella", nome: "Ninho com Nutella", desc: "Creme de leite Ninho com Nutella.", selos: ["Nova"], base: "doce", cobertura: ["nutella", "leite-ninho"] },
-        { id: "doce-leite-coco", nome: "Doce de Leite com Coco", desc: "Doce de leite cremoso e coco ralado.", selos: [], base: "doce", cobertura: ["doce-leite", "coco"] },
-        { id: "abacaxi-coco", nome: "Abacaxi com Coco", desc: "Abacaxi em cubos, leite condensado e coco ralado.", selos: [], base: "doce", cobertura: ["abacaxi", "coco"] }
+        { id: "brigadeiro", nome: "Brigadeiro", desc: "Brigadeiro cremoso com granulado de chocolate.", selos: ["Favorita"], base: "chocolate", cobertura: ["granulado"] }
       ]
     },
     {
