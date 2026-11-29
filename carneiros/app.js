@@ -223,6 +223,9 @@
     return { aberto: false, texto: "Fechado" };
   }
 
+  function menorTaxa() {
+    return Math.min.apply(null, L.bairros.filter(function (b) { return b.taxa !== null; }).map(function (b) { return b.taxa; }));
+  }
   function montarCabecalho() {
     document.title = L.nome + " · Cardápio";
     $("#nomeLoja").textContent = L.nome;
@@ -234,6 +237,7 @@
     $("#chips").innerHTML = [
       "🛵 Delivery e retirada",
       "⏱️ " + L.tempoEntrega,
+      "Entrega a partir de " + brl(menorTaxa()),
       "Pedido mínimo " + brl(L.pedidoMinimo),
       "💸 Pix, cartão e dinheiro"
     ].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
@@ -257,8 +261,16 @@
     $("#contatos").innerHTML = cont;
 
     $("#pagamentos").innerHTML = L.pagamentos.map(function (p) { return "<li>✓ " + esc(p) + "</li>"; }).join("") +
-      "<li>🛵 Taxa de entrega: " + esc(L.taxaEntrega) + "</li>" +
+      "<li>⏱️ Entrega em " + esc(L.tempoEntrega) + " · retirada em " + esc(L.tempoRetirada) + "</li>" +
       "<li>🧾 Pedido mínimo: " + brl(L.pedidoMinimo) + "</li>";
+    $("#sobre").textContent = L.sobre;
+    var hojeNome = DIAS[horaLocal().dia];
+    $("#promocoes").innerHTML = L.promocoes.map(function (p) {
+      return '<li class="' + (p.dia === hojeNome ? "hoje" : "") + '"><b>' + esc(p.dia) + (p.dia === hojeNome ? " (hoje)" : "") + "</b><span>" + esc(p.texto) + "</span></li>";
+    }).join("");
+    $("#bairros").innerHTML = L.bairros.map(function (b) {
+      return "<tr><td>" + esc(b.nome) + "</td><td>" + (b.taxa === null ? "a combinar" : brl(b.taxa)) + "</td></tr>";
+    }).join("");
     $("#rodapeNome").textContent = L.nome;
     $("#rodapeCidade").textContent = L.cidade;
   }
@@ -496,6 +508,17 @@
   var carrinho = (salvo.carrinho || []).filter(function (e) { return itens[e.id]; });
   var cliente = salvo.cliente || { nome: "", modo: "entrega", endereco: "", referencia: "", pagamento: "Pix", troco: "" };
 
+  if (cliente.bairro === undefined) cliente.bairro = "";
+  function taxaAtual() {
+    if (cliente.modo !== "entrega") return 0;
+    var b = L.bairros.filter(function (x) { return x.nome === cliente.bairro; })[0];
+    return b ? b.taxa : null;
+  }
+  function textoTaxa(tx) {
+    if (cliente.modo !== "entrega") return "grátis (retirada)";
+    if (!cliente.bairro) return "escolha o bairro";
+    return tx === null ? "a combinar" : brl(tx);
+  }
   function salvarCarrinho() { guardar(CHAVE, { carrinho: carrinho, cliente: cliente }); atualizarBarra(); }
   function subtotal() { return carrinho.reduce(function (s, e) { return s + precoUnitario(e) * e.qtd; }, 0); }
   function totalItens() { return carrinho.reduce(function (s, e) { return s + e.qtd; }, 0); }
@@ -539,9 +562,10 @@
 
     var st = subtotal();
     var falta = L.pedidoMinimo - st;
+    var tx = taxaAtual();
     html += '<div class="resumo"><div><span>Subtotal</span><span>' + brl(st) + "</span></div>" +
-      "<div><span>Entrega</span><span>" + (cliente.modo === "entrega" ? "a combinar" : "grátis (retirada)") + "</span></div>" +
-      '<div class="total"><span>Total</span><span>' + brl(st) + (cliente.modo === "entrega" ? " + entrega" : "") + "</span></div></div>";
+      "<div><span>Entrega</span><span>" + textoTaxa(tx) + "</span></div>" +
+      '<div class="total"><span>Total</span><span>' + brl(st + (tx || 0)) + (cliente.modo === "entrega" && tx === null ? " + entrega" : "") + "</span></div></div>";
     if (falta > 0) html += '<div class="alerta">Faltam ' + brl(falta) + " para o pedido mínimo de " + brl(L.pedidoMinimo) + ".</div>";
     if (!situacao().aberto) html += '<div class="alerta">Estamos fechados agora. Você pode enviar o pedido e responderemos assim que abrirmos.</div>';
 
@@ -551,10 +575,14 @@
       '<label class="opcao"><input type="radio" name="modo" value="retirada"' + (cliente.modo === "retirada" ? " checked" : "") + '><span class="marcador"></span><span class="opcao-texto">🏃 Retirar</span></label></div>' +
       '<label class="campo" id="cNome">Seu nome<input id="fNome" autocomplete="name" value="' + esc(cliente.nome) + '" placeholder="Como devemos te chamar?"></label>';
     if (cliente.modo === "entrega") {
-      html += '<label class="campo" id="cEnd">Endereço de entrega<input id="fEnd" autocomplete="street-address" value="' + esc(cliente.endereco) + '" placeholder="Rua, número e bairro"></label>' +
+      html += '<label class="campo" id="cBairro">Bairro<select id="fBairro"><option value="">Selecione o bairro</option>' +
+        L.bairros.map(function (b) {
+          return '<option value="' + esc(b.nome) + '"' + (cliente.bairro === b.nome ? " selected" : "") + ">" + esc(b.nome) + " · " + (b.taxa === null ? "taxa a combinar" : brl(b.taxa)) + "</option>";
+        }).join("") + "</select></label>" +
+        '<label class="campo" id="cEnd">Endereço de entrega<input id="fEnd" autocomplete="street-address" value="' + esc(cliente.endereco) + '" placeholder="Rua, número e complemento"></label>' +
         '<label class="campo">Ponto de referência <small style="font-weight:400;color:var(--tinta-suave)">(opcional)</small><input id="fRef" value="' + esc(cliente.referencia) + '" placeholder="Ex.: perto da praça"></label>';
     } else {
-      html += '<div class="alerta" style="background:#eef6ee;color:#245b27">Retirada em: ' + esc(L.endereco) + "</div>";
+      html += '<div class="alerta" style="background:#eef6ee;color:#245b27">Retirada em: ' + esc(L.endereco) + " · fica pronto em " + esc(L.tempoRetirada) + "</div>";
     }
     html += '<h3 class="secao-titulo">Pagamento</h3><div class="opcoes duas grupo">' +
       L.pagamentos.map(function (p) {
@@ -593,6 +621,7 @@
     var t = ev.target;
     if (!t.closest || !t.closest("#carrinhoCorpo")) return;
     if (t.name === "modo") { cliente.modo = t.value; salvarCarrinho(); renderCarrinho(); }
+    if (t.id === "fBairro") { cliente.bairro = t.value; salvarCarrinho(); renderCarrinho(); }
     if (t.name === "pagamento") { cliente.pagamento = t.value; salvarCarrinho(); renderCarrinho(); }
   });
 
@@ -600,6 +629,7 @@
     var erro = null;
     if (subtotal() < L.pedidoMinimo) erro = "O pedido mínimo é de " + brl(L.pedidoMinimo) + ".";
     else if (!cliente.nome.trim()) { erro = "Informe seu nome."; $("#cNome").classList.add("campo-erro"); $("#fNome").focus(); }
+    else if (cliente.modo === "entrega" && !cliente.bairro) { erro = "Selecione o bairro."; $("#cBairro").classList.add("campo-erro"); $("#fBairro").focus(); }
     else if (cliente.modo === "entrega" && !cliente.endereco.trim()) { erro = "Informe o endereço de entrega."; $("#cEnd").classList.add("campo-erro"); $("#fEnd").focus(); }
     if (erro) { aviso(erro); return; }
 
@@ -609,10 +639,18 @@
       linhas.push("*" + e.qtd + "x " + d.titulo + "* (" + brl(precoUnitario(e) * e.qtd) + ")");
       d.detalhes.forEach(function (x) { linhas.push("   • " + x); });
     });
+    var tx = taxaAtual();
     linhas.push("", "*Subtotal:* " + brl(subtotal()));
-    linhas.push("*Receber:* " + (cliente.modo === "entrega" ? "Entrega (taxa a combinar)" : "Retirada no local"));
+    if (cliente.modo === "entrega") {
+      linhas.push("*Entrega:* " + textoTaxa(tx));
+      linhas.push("*Total:* " + brl(subtotal() + (tx || 0)) + (tx === null ? " + entrega" : ""));
+    } else {
+      linhas.push("*Total:* " + brl(subtotal()));
+    }
+    linhas.push("*Receber:* " + (cliente.modo === "entrega" ? "Entrega" : "Retirada no local"));
     linhas.push("", "*Nome:* " + cliente.nome.trim());
     if (cliente.modo === "entrega") {
+      linhas.push("*Bairro:* " + cliente.bairro);
       linhas.push("*Endereço:* " + cliente.endereco.trim());
       if (cliente.referencia.trim()) linhas.push("*Referência:* " + cliente.referencia.trim());
     }

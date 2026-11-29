@@ -213,6 +213,11 @@ a { color: var(--vinho); }
 .contatos small { display: block; color: var(--tinta-suave); font-size: 12.5px; }
 .contatos .acao { font-weight: 700; color: var(--vinho); font-size: 14px; }
 .lista-simples li { font-size: 14.5px; }
+.promocoes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.promocoes li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px dashed var(--borda); font-size: 14.5px; }
+.promocoes li b { color: var(--vinho); }
+.promocoes li.hoje { background: #fff4ef; border: 1.5px solid var(--vinho); }
+@media (min-width: 760px) { .info-largo { grid-column: 1 / -1; } }
 
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

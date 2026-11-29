@@ -32,8 +32,27 @@ window.CARDAPIO = {
     mapa: "https://www.google.com/maps/search/?api=1&query=Carneiros+Pizzaria+Avenida+Anhanguera+Setor+Caraj%C3%A1+Aragua%C3%ADna+TO",
     facebook: "https://www.facebook.com/carneirospizzaria/",
     pedidoMinimo: 20,
-    taxaEntrega: "A combinar pelo WhatsApp, conforme o bairro",
     tempoEntrega: "40 a 60 min",
+    tempoRetirada: "20 a 30 min",
+    // Taxa de entrega por bairro (null = a combinar)
+    bairros: [
+      { nome: "Setor Carajá", taxa: 4 },
+      { nome: "Setor Central", taxa: 5 },
+      { nome: "Setor Anhanguera", taxa: 5 },
+      { nome: "Setor Brasil", taxa: 6 },
+      { nome: "São João", taxa: 6 },
+      { nome: "Setor Oeste", taxa: 7 },
+      { nome: "Loteamento Dona Nelcia", taxa: 7 },
+      { nome: "Loteamento Panorama", taxa: 8 },
+      { nome: "Araguaína Sul", taxa: 9 },
+      { nome: "Outro bairro", taxa: null }
+    ],
+    sobre: "Pizzaria de bairro no Setor Carajá, com massa preparada todos os dias, molho de tomate da casa e forno bem quente. Atendemos no balcão, na retirada e com entrega para toda Araguaína.",
+    promocoes: [
+      { dia: "Terça", texto: "Borda recheada grátis em qualquer pizza Grande ou Família." },
+      { dia: "Quarta", texto: "Na compra de 2 pizzas Grandes, ganhe um Guaraná 1L." },
+      { dia: "Domingo", texto: "Combo Família por R$ 74,90." }
+    ],
     pagamentos: ["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro"],
     fuso: "America/Araguaina",
     // 0 = domingo ... 6 = sábado; null = fechado
@@ -108,7 +127,9 @@ window.CARDAPIO = {
         { id: "portuguesa", nome: "Portuguesa", desc: "Mussarela, presunto, ovos, cebola, ervilha, azeitonas e orégano.", selos: [], base: "tomate", cobertura: ["presunto", "ovo", "cebola", "azeitona", "ervilha"] },
         { id: "mussarela", nome: "Mussarela", desc: "Molho de tomate artesanal, muita mussarela, rodelas de tomate e orégano.", selos: ["Vegetariana"], base: "tomate", cobertura: ["tomate", "azeitona"] },
         { id: "marguerita", nome: "Marguerita", desc: "Mussarela, tomate fresco, manjericão e um fio de azeite.", selos: ["Vegetariana"], base: "tomate", cobertura: ["tomate", "manjericao"] },
-        { id: "milho-bacon", nome: "Milho com Bacon", desc: "Mussarela, milho verde, bacon crocante e orégano.", selos: [], base: "tomate", cobertura: ["milho", "bacon"] }
+        { id: "milho-bacon", nome: "Milho com Bacon", desc: "Mussarela, milho verde, bacon crocante e orégano.", selos: [], base: "tomate", cobertura: ["milho", "bacon"] },
+        { id: "bacon", nome: "Bacon", desc: "Mussarela coberta de bacon em cubos crocante e orégano.", selos: [], base: "tomate", cobertura: ["bacon"] },
+        { id: "frango-cheddar", nome: "Frango com Cheddar", desc: "Frango desfiado temperado, cheddar cremoso e mussarela.", selos: [], base: "tomate", cobertura: ["frango", "cheddar"] }
       ]
     },
     {
@@ -122,7 +143,9 @@ window.CARDAPIO = {
         { id: "carne-sol", nome: "Carne de Sol com Coalho", desc: "Carne de sol desfiada na manteiga de garrafa, queijo coalho, cebola roxa e cheiro-verde.", selos: ["Sabor da região"], base: "tomate", cobertura: ["carne-sol", "coalho", "cebola", "cheiro-verde"] },
         { id: "quatro-queijos", nome: "Quatro Queijos", desc: "Mussarela, provolone, parmesão e Catupiry.", selos: ["Vegetariana"], base: "branca", cobertura: ["catupiry", "parmesao", "provolone"] },
         { id: "especial-carneiros", nome: "Especial Carneiros", desc: "A da casa: calabresa, bacon, frango, milho, Catupiry e mussarela.", selos: ["Da casa"], base: "tomate", cobertura: ["calabresa", "bacon", "frango", "milho", "catupiry"] },
-        { id: "frango-pequi", nome: "Frango Caipira com Pequi", desc: "Frango caipira desfiado, pequi, Catupiry e cheiro-verde. Sabor do cerrado.", selos: ["Sabor da região"], base: "tomate", cobertura: ["frango", "pequi", "catupiry", "cheiro-verde"] }
+        { id: "frango-pequi", nome: "Frango Caipira com Pequi", desc: "Frango caipira desfiado, pequi, Catupiry e cheiro-verde. Sabor do cerrado.", selos: ["Sabor da região"], base: "tomate", cobertura: ["frango", "pequi", "catupiry", "cheiro-verde"] },
+        { id: "camarao", nome: "Camarão com Catupiry", desc: "Camarão refogado no alho, Catupiry, mussarela e salsinha.", selos: ["Premium"], base: "branca", cobertura: ["camarao", "catupiry", "cheiro-verde"] },
+        { id: "picanha-cheddar", nome: "Picanha com Cheddar", desc: "Tiras de picanha, cheddar cremoso, cebola roxa e mussarela.", selos: ["Premium"], base: "tomate", cobertura: ["picanha", "cheddar", "cebola"] }
       ]
     },
     {
@@ -135,7 +158,8 @@ window.CARDAPIO = {
       itens: [
         { id: "banana-canela", nome: "Banana com Canela", desc: "Banana, açúcar, canela e leite condensado sobre mussarela.", selos: ["Favorita"], base: "doce", cobertura: ["banana", "canela"] },
         { id: "chocolate-morango", nome: "Chocolate com Morango", desc: "Chocolate ao leite cremoso e morangos frescos.", selos: [], base: "chocolate", cobertura: ["morango"] },
-        { id: "brigadeiro", nome: "Brigadeiro", desc: "Brigadeiro cremoso com granulado de chocolate.", selos: ["Favorita"], base: "chocolate", cobertura: ["granulado"] }
+        { id: "brigadeiro", nome: "Brigadeiro", desc: "Brigadeiro cremoso com granulado de chocolate.", selos: ["Favorita"], base: "chocolate", cobertura: ["granulado"] },
+        { id: "romeu-julieta", nome: "Romeu e Julieta", desc: "Goiabada cremosa com mussarela derretida.", selos: [], base: "doce", cobertura: ["goiabada"] }
       ]
     },
     {
