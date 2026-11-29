@@ -3,104 +3,229 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Carneiros Pizzaria · Cardápio</title>
-  <meta name="description" content="Cardápio digital da Carneiros Pizzaria em Araguaína-TO. Monte sua pizza e peça pelo WhatsApp.">
-  <meta name="theme-color" content="#8f1d17">
-  <meta property="og:title" content="Carneiros Pizzaria · Cardápio digital">
-  <meta property="og:description" content="Monte sua pizza e peça pelo WhatsApp. Araguaína-TO.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍕%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
+  <title>Carneiros Pizzaria · Feita do seu jeito</title>
+  <meta name="description" content="Monte sua pizza e veja cada ingrediente chegando à massa. Carneiros Pizzaria, Araguaína-TO. Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#2a120b">
+  <meta property="og:title" content="Carneiros Pizzaria · Feita do seu jeito">
+  <meta property="og:description" content="Escolha o sabor, veja sua pizza sendo montada e peça pelo WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23b3241a'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23f2b54a'/%3E%3Ccircle cx='38' cy='42' r='8' fill='%237a1712'/%3E%3Ccircle cx='62' cy='46' r='7' fill='%237a1712'/%3E%3Ccircle cx='48' cy='64' r='7' fill='%237a1712'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <div class="demo-faixa" id="demoFaixa" hidden>
-    Demonstração de cardápio digital · itens e preços ilustrativos
-  </div>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
+  <div class="faixa-demo" id="faixaDemo" hidden>Demonstração · sabores, preços e horários ilustrativos</div>
 
-  <header class="hero">
-    <div class="hero-textura" aria-hidden="true"></div>
-    <div class="hero-conteudo">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="84" height="84">
-          <circle cx="50" cy="50" r="48" fill="#fff8ef"/>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#8f1d17" stroke-width="3" stroke-dasharray="2 5"/>
-          <path d="M50 50 L28 18 A38 38 0 0 1 72 18 Z" fill="#f4c55b" stroke="#c98a2e" stroke-width="2"/>
-          <circle cx="44" cy="27" r="4" fill="#b3261e"/><circle cx="57" cy="24" r="3.5" fill="#b3261e"/><circle cx="51" cy="37" r="3" fill="#b3261e"/>
-          <text x="50" y="76" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="22" fill="#8f1d17">C</text>
+  <!-- ===== Topo ===== -->
+  <header class="topo" id="topo">
+    <div class="topo-conteudo">
+      <a class="marca" href="#inicio" aria-label="Carneiros Pizzaria, início">
+        <svg class="marca-selo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#b3241a"/>
+          <circle cx="24" cy="24" r="19.5" fill="none" stroke="#f2b54a" stroke-width="1" stroke-dasharray="1.5 2.5"/>
+          <path d="M24 25 12 10a19 19 0 0 1 24 0Z" fill="#f2b54a"/>
+          <circle cx="20" cy="14" r="2.4" fill="#7a1712"/><circle cx="27.5" cy="13" r="2" fill="#7a1712"/><circle cx="24" cy="19" r="1.8" fill="#7a1712"/>
+          <text x="24" y="38.5" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="10" fill="#f6ead6" letter-spacing=".5">CP</text>
         </svg>
-      </div>
-      <h1 id="nomeLoja">Carneiros Pizzaria</h1>
-      <p class="slogan" id="slogan"></p>
-      <div class="status" id="status" role="status"></div>
-      <ul class="chips" id="chips"></ul>
+        <span class="marca-texto"><b id="marcaNome">Carneiros</b><small>Pizzaria · Araguaína</small></span>
+      </a>
+      <nav class="topo-nav" aria-label="Seções">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#acompanhar">Combos</a>
+        <a href="#info">A pizzaria</a>
+      </nav>
+      <span class="status" id="status" role="status"></span>
+      <button class="btn-carrinho" id="btnCarrinhoTopo" type="button" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 7V6a5 5 0 0 1 10 0v1h3.2l-1.1 13.1A2 2 0 0 1 17.1 22H6.9a2 2 0 0 1-2-1.9L3.8 7H7Zm2 0h6V6a3 3 0 0 0-6 0v1Zm-3 2 1 11h10l1-11H6Z"/></svg>
+        <span class="btn-carrinho-texto">Pedido</span>
+        <span class="contador" id="contadorTopo" aria-hidden="true">0</span>
+      </button>
     </div>
   </header>
 
-  <div class="barra-fixa" id="barraFixa">
-    <label class="busca">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
-      <input type="search" id="busca" placeholder="Buscar sabor ou ingrediente…" autocomplete="off" aria-label="Buscar no cardápio">
-    </label>
-    <nav class="abas" id="abas" aria-label="Categorias"></nav>
-  </div>
+  <main id="inicio">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="heroTitulo">
+      <div class="hero-mesa" aria-hidden="true">
+        <div class="mesa-farinha" id="heroFarinha"></div>
+        <div class="mesa-deco" id="heroDeco"></div>
+        <div class="hero-pizza">
+          <div class="pz-giro"><div class="pz-alvo" id="heroPizza"></div></div>
+        </div>
+        <div class="vapor"><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-painel">
+        <div class="linha-pontos" aria-hidden="true"><i></i><i></i></div>
+        <h1 id="heroTitulo"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-acoes">
+          <button class="btn btn-creme btn-grande" type="button" id="heroMontar">
+            Montar minha pizza
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></svg>
+          </button>
+          <a class="btn btn-linha btn-grande" href="#cardapio">Ver cardápio</a>
+        </div>
+        <div class="hero-contato">
+          <span class="fino">Peça pelo WhatsApp</span>
+          <a id="heroFone" target="_blank" rel="noopener"></a>
+          <span id="heroEndereco"></span>
+        </div>
+      </div>
+    </section>
 
-  <main id="cardapio" class="cardapio"></main>
-  <p class="vazio" id="vazio" hidden>Nenhum item encontrado. Tente outro sabor ou ingrediente.</p>
-
-  <section class="info" id="info" aria-labelledby="infoTitulo">
-    <h2 id="infoTitulo">Informações</h2>
-    <div class="info-grid">
-      <article class="info-card info-largo">
-        <h3>🎉 Promoções da semana</h3>
-        <ul class="promocoes" id="promocoes"></ul>
-      </article>
-      <article class="info-card">
-        <h3>🍕 Sobre nós</h3>
-        <p id="sobre"></p>
-      </article>
-      <article class="info-card">
-        <h3>📍 Onde estamos</h3>
-        <p id="endereco"></p>
-        <a class="botao botao-contorno" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
-      </article>
-      <article class="info-card">
-        <h3>🕒 Horário de funcionamento</h3>
-        <table class="horarios" id="horarios"></table>
-      </article>
-      <article class="info-card">
-        <h3>📞 Contato</h3>
-        <ul class="contatos" id="contatos"></ul>
-      </article>
-      <article class="info-card">
-        <h3>🛵 Taxa de entrega por bairro</h3>
-        <table class="horarios" id="bairros"></table>
-      </article>
-      <article class="info-card">
-        <h3>💳 Pagamento e entrega</h3>
-        <ul class="lista-simples" id="pagamentos"></ul>
-      </article>
+    <!-- ===== Letreiro ===== -->
+    <div class="letreiro" aria-hidden="true">
+      <div class="letreiro-trilho" id="letreiro"></div>
     </div>
-  </section>
+
+    <!-- ===== Como funciona ===== -->
+    <section class="processo" aria-labelledby="processoTitulo">
+      <h2 id="processoTitulo" class="sr-only">Como funciona</h2>
+      <ol class="processo-lista">
+        <li><span class="processo-num">01</span><div><b>Escolha o sabor</b><small>Tradicionais, especiais ou doces</small></div></li>
+        <li><span class="processo-num">02</span><div><b>Veja a montagem</b><small>Massa, molho, queijo e cada ingrediente</small></div></li>
+        <li><span class="processo-num">03</span><div><b>Peça pelo WhatsApp</b><small>Direto com a pizzaria, sem taxa de aplicativo</small></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== Cardápio editorial ===== -->
+    <section class="cardapio" id="cardapio" aria-labelledby="cardapioTitulo">
+      <header class="cardapio-abertura">
+        <div class="linha-pontos" aria-hidden="true"><i></i><i></i></div>
+        <p class="fino sobre-fino">Nosso cardápio</p>
+        <h2 id="cardapioTitulo">Escolha.<br>Monte.<br><span class="pincel">peça.</span></h2>
+        <nav class="categorias" id="categorias" aria-label="Categorias do cardápio"></nav>
+        <div class="abertura-pizza" id="aberturaPizza" aria-hidden="true"></div>
+      </header>
+      <div id="vitrines"></div>
+    </section>
+
+    <!-- ===== Combos e bebidas ===== -->
+    <section class="acompanhar" id="acompanhar" aria-labelledby="acompanharTitulo">
+      <div class="secao-cabeca">
+        <p class="script">pra acompanhar</p>
+        <h2 id="acompanharTitulo">Combos &amp; bebidas</h2>
+      </div>
+      <div class="extras" id="listaExtras"></div>
+    </section>
+
+    <!-- ===== A pizzaria ===== -->
+    <section class="info" id="info" aria-labelledby="infoTitulo">
+      <div class="secao-cabeca">
+        <p class="script">a pizzaria</p>
+        <h2 id="infoTitulo">Toda semana tem</h2>
+      </div>
+      <ul class="promocoes" id="promocoes"></ul>
+      <div class="info-grade">
+        <article class="cartao-info info-sobre"><h3>Sobre nós</h3><p id="sobre"></p></article>
+        <article class="cartao-info"><h3>Onde estamos</h3><p id="endereco"></p><a class="btn btn-linha" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a></article>
+        <article class="cartao-info"><h3>Horário</h3><table class="tabela" id="horarios"></table></article>
+        <article class="cartao-info"><h3>Taxa de entrega</h3><table class="tabela" id="bairros"></table></article>
+        <article class="cartao-info"><h3>Contato</h3><ul class="contatos" id="contatos"></ul></article>
+        <article class="cartao-info"><h3>Pagamento</h3><ul class="lista-check" id="pagamentos"></ul></article>
+      </div>
+    </section>
+  </main>
 
   <footer class="rodape">
-    <p><strong id="rodapeNome">Carneiros Pizzaria</strong> · <span id="rodapeCidade"></span></p>
-    <p class="rodape-pequeno">Cardápio digital · peça pelo WhatsApp, sem taxa de aplicativo.</p>
+    <div class="rodape-colunas">
+      <p><b>Endereço</b><span id="rodapeEndereco"></span></p>
+      <p><b>Hoje</b><span id="rodapeHoje"></span></p>
+      <p><b>WhatsApp</b><span id="rodapeFone"></span></p>
+    </div>
+    <p class="rodape-credito"><strong id="rodapeNome">Carneiros Pizzaria</strong> · <span id="rodapeCidade"></span> · pedido direto, sem taxa de aplicativo</p>
+    <p class="rodape-palavra" aria-hidden="true">pizza</p>
   </footer>
 
-  <button class="carrinho-barra" id="carrinhoBarra" hidden>
-    <span class="carrinho-qtd" id="carrinhoQtd">0</span>
+  <!-- Barra fixa do carrinho (celular) -->
+  <button class="barra-carrinho" id="barraCarrinho" type="button" hidden>
+    <span class="contador" id="contadorBarra">0</span>
     <span>Ver pedido</span>
-    <strong id="carrinhoTotal">R$ 0,00</strong>
+    <strong id="totalBarra">R$ 0,00</strong>
   </button>
 
-  <div class="sobreposicao" id="sobreposicao" hidden></div>
-  <div class="folha" id="folhaItem" role="dialog" aria-modal="true" aria-labelledby="folhaItemTitulo" hidden></div>
-  <div class="folha" id="folhaCarrinho" role="dialog" aria-modal="true" aria-labelledby="folhaCarrinhoTitulo" hidden></div>
+  <!-- ===== Montador de pizza ===== -->
+  <div class="montador janela" id="montador" role="dialog" aria-modal="true" aria-labelledby="montadorTitulo" hidden>
+    <div class="montador-janela">
+      <header class="montador-topo">
+        <button class="icone-btn" type="button" id="mVoltar" aria-label="Voltar">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M10.8 5.3 4.1 12l6.7 6.7 1.4-1.4L7.9 13H20v-2H7.9l4.3-4.3z"/></svg>
+        </button>
+        <h2 id="montadorTitulo">Monte sua pizza</h2>
+        <button class="icone-btn" type="button" id="mFechar" aria-label="Fechar montador">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+        </button>
+      </header>
+      <ol class="progresso" id="mProgresso" aria-label="Etapas">
+        <li data-etapa="1"><span>Sabor</span></li>
+        <li data-etapa="2"><span>Tamanho</span></li>
+        <li data-etapa="3"><span>Montagem</span></li>
+        <li data-etapa="4"><span>Carrinho</span></li>
+      </ol>
+      <div class="montador-corpo">
+        <div class="montador-palco">
+          <div class="mesa-farinha" id="mFarinha" aria-hidden="true"></div>
+          <div class="palco palco-montador">
+            <div class="tabua" aria-hidden="true"></div>
+            <div class="pz-escala" id="mEscala"><div class="pz-alvo" id="mPizza"></div></div>
+            <div class="vapor" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="selo-tamanho" id="mSeloTamanho" hidden></span>
+          </div>
+          <div class="palco-legenda" aria-live="polite">
+            <strong id="mNome">Escolha um sabor</strong>
+            <span id="mDetalhe">A massa já está aberta esperando</span>
+          </div>
+          <ul class="narracao" id="mNarracao" aria-hidden="true"></ul>
+        </div>
+        <div class="montador-painel" id="mPainel"></div>
+      </div>
+      <footer class="montador-acao" id="mAcao">
+        <div class="acao-info">
+          <small id="mAcaoSabor"></small>
+          <strong id="mPreco">—</strong>
+          <span id="mPrecoRotulo">Total</span>
+        </div>
+        <div class="stepper" id="mStepper" role="group" aria-label="Quantidade" hidden>
+          <button type="button" data-qtd="-1" aria-label="Diminuir quantidade">−</button>
+          <output id="mQtd" aria-live="polite">1</output>
+          <button type="button" data-qtd="1" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button class="btn btn-primario btn-grande" type="button" id="mAvancar">Continuar</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===== Carrinho / checkout ===== -->
+  <div class="gaveta janela" id="gavetaCarrinho" role="dialog" aria-modal="true" aria-labelledby="carrinhoTitulo" hidden>
+    <div class="veu" data-fechar></div>
+    <div class="gaveta-janela">
+      <header class="gaveta-topo">
+        <button class="icone-btn" type="button" id="cVoltar" aria-label="Voltar ao carrinho" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M10.8 5.3 4.1 12l6.7 6.7 1.4-1.4L7.9 13H20v-2H7.9l4.3-4.3z"/></svg>
+        </button>
+        <h2 id="carrinhoTitulo">Seu pedido</h2>
+        <button class="icone-btn" type="button" data-fechar aria-label="Fechar carrinho">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+        </button>
+      </header>
+      <div class="gaveta-corpo" id="cCorpo"></div>
+      <footer class="gaveta-pe" id="cPe"></footer>
+    </div>
+  </div>
+
+  <!-- ===== Folha simples (combos e bebidas) ===== -->
+  <div class="folha janela" id="folhaExtra" role="dialog" aria-modal="true" aria-labelledby="folhaTitulo" hidden>
+    <div class="veu" data-fechar></div>
+    <div class="folha-janela" id="folhaConteudo"></div>
+  </div>
+
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-  <script src="dados.js"></script>
-  <script src="app.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/pizza/visual.js"></script>
+  <script src="js/montador.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
