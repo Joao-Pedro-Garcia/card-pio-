@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carneiros Pizzaria · Cardápio</title>
+  <meta name="description" content="Cardápio digital da Carneiros Pizzaria em Araguaína-TO. Monte sua pizza e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#8f1d17">
+  <meta property="og:title" content="Carneiros Pizzaria · Cardápio digital">
+  <meta property="og:description" content="Monte sua pizza e peça pelo WhatsApp. Araguaína-TO.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍕%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="demo-faixa" id="demoFaixa" hidden>
+    Demonstração de cardápio digital · itens e preços ilustrativos
+  </div>
+
+  <header class="hero">
+    <div class="hero-textura" aria-hidden="true"></div>
+    <div class="hero-conteudo">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="84" height="84">
+          <circle cx="50" cy="50" r="48" fill="#fff8ef"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#8f1d17" stroke-width="3" stroke-dasharray="2 5"/>
+          <path d="M50 50 L28 18 A38 38 0 0 1 72 18 Z" fill="#f4c55b" stroke="#c98a2e" stroke-width="2"/>
+          <circle cx="44" cy="27" r="4" fill="#b3261e"/><circle cx="57" cy="24" r="3.5" fill="#b3261e"/><circle cx="51" cy="37" r="3" fill="#b3261e"/>
+          <text x="50" y="76" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="22" fill="#8f1d17">C</text>
+        </svg>
+      </div>
+      <h1 id="nomeLoja">Carneiros Pizzaria</h1>
+      <p class="slogan" id="slogan"></p>
+      <div class="status" id="status" role="status"></div>
+      <ul class="chips" id="chips"></ul>
+    </div>
+  </header>
+
+  <div class="barra-fixa" id="barraFixa">
+    <label class="busca">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.7 10.7l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+      <input type="search" id="busca" placeholder="Buscar sabor ou ingrediente…" autocomplete="off" aria-label="Buscar no cardápio">
+    </label>
+    <nav class="abas" id="abas" aria-label="Categorias"></nav>
+  </div>
+
+  <main id="cardapio" class="cardapio"></main>
+  <p class="vazio" id="vazio" hidden>Nenhum item encontrado. Tente outro sabor ou ingrediente.</p>
+
+  <section class="info" id="info" aria-labelledby="infoTitulo">
+    <h2 id="infoTitulo">Informações</h2>
+    <div class="info-grid">
+      <article class="info-card">
+        <h3>📍 Onde estamos</h3>
+        <p id="endereco"></p>
+        <a class="botao botao-contorno" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
+      </article>
+      <article class="info-card">
+        <h3>🕒 Horário de funcionamento</h3>
+        <table class="horarios" id="horarios"></table>
+      </article>
+      <article class="info-card">
+        <h3>📞 Contato</h3>
+        <ul class="contatos" id="contatos"></ul>
+      </article>
+      <article class="info-card">
+        <h3>💳 Pagamento e entrega</h3>
+        <ul class="lista-simples" id="pagamentos"></ul>
+      </article>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <p><strong id="rodapeNome">Carneiros Pizzaria</strong> · <span id="rodapeCidade"></span></p>
+    <p class="rodape-pequeno">Cardápio digital · peça pelo WhatsApp, sem taxa de aplicativo.</p>
+  </footer>
+
+  <button class="carrinho-barra" id="carrinhoBarra" hidden>
+    <span class="carrinho-qtd" id="carrinhoQtd">0</span>
+    <span>Ver pedido</span>
+    <strong id="carrinhoTotal">R$ 0,00</strong>
+  </button>
+
+  <div class="sobreposicao" id="sobreposicao" hidden></div>
+  <div class="folha" id="folhaItem" role="dialog" aria-modal="true" aria-labelledby="folhaItemTitulo" hidden></div>
+  <div class="folha" id="folhaCarrinho" role="dialog" aria-modal="true" aria-labelledby="folhaCarrinhoTitulo" hidden></div>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
