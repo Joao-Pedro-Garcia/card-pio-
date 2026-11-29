@@ -58,7 +58,21 @@
     "canela":          { cor: "#8b5a2b", forma: "p", tam: 1.1, n: 50 },
     "morango":         { cor: "#e0384b", borda: "#a82233", forma: "c", tam: 4.5, n: 9 },
     "goiabada":        { cor: "#b83245", borda: "#871f30", forma: "r", tam: 4.2, n: 8 },
-    "coco":            { cor: "#ffffff", forma: "l", tam: 2,   n: 50 }
+    "coco":            { cor: "#ffffff", forma: "l", tam: 2,   n: 50 },
+    "cheddar":         { cor: "#f39c12", forma: "b", tam: 4,   n: 6 },
+    "palmito":         { cor: "#f7f1dc", borda: "#d9cfa8", forma: "a", tam: 3.6, n: 8, esp: 2.4 },
+    "alho":            { cor: "#e9c46a", forma: "c", tam: 1.8, n: 22 },
+    "pequi":           { cor: "#f2a516", borda: "#c97f06", forma: "c", tam: 3.6, n: 9 },
+    "camarao":         { cor: "#f08a5d", borda: "#c9603a", forma: "a", tam: 3.4, n: 10, esp: 2.2 },
+    "costela":         { cor: "#6d3420", borda: "#47200f", forma: "r", tam: 3.6, n: 12 },
+    "picanha":         { cor: "#8e3b2a", borda: "#5e2215", forma: "r", tam: 3.8, n: 10 },
+    "gorgonzola":      { cor: "#f4f1e6", borda: "#7f9a8c", forma: "b", tam: 3.8, n: 6 },
+    "pimentao":        { cor: "#3a9a43", forma: "l", tam: 3.2, n: 12 },
+    "granulado":       { cor: "#2a160c", forma: "l", tam: 1.4, n: 70 },
+    "nutella":         { cor: "#5a2e17", forma: "b", tam: 5,   n: 5 },
+    "leite-ninho":     { cor: "#fffaf0", forma: "p", tam: 1.4, n: 50 },
+    "doce-leite":      { cor: "#c98a3d", forma: "b", tam: 5,   n: 5 },
+    "abacaxi":         { cor: "#f9d84a", borda: "#d4ad1c", forma: "r", tam: 3,   n: 12 }
   };
   var BASES = {
     tomate:    { molho: "#c0392b", queijo: "#f6d77e" },
