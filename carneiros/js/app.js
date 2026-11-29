@@ -61,15 +61,20 @@
   function fatiar(svg) {
     var abre = svg.indexOf(">") + 1, fecha = svg.lastIndexOf("</svg>");
     var cabeca = svg.slice(0, abre), miolo = svg.slice(abre, fecha);
-    var a1 = -100 * Math.PI / 180, a2 = -55 * Math.PI / 180, R = 120, meio = (a1 + a2) / 2;
+    var R = 120, fatias = [[-104, -64, 12], [-26, 14, 10]];
     var p = function (a) { return (Math.cos(a) * R).toFixed(1) + " " + (Math.sin(a) * R).toFixed(1); };
-    var fatia = "M0 0 L" + p(a1) + " A" + R + " " + R + " 0 0 1 " + p(a2) + "Z";
-    var dx = (Math.cos(meio) * 11).toFixed(1), dy = (Math.sin(meio) * 11).toFixed(1);
-    return cabeca +
-      '<defs><clipPath id="hzResto"><path clip-rule="evenodd" d="M-130 -130H130V130H-130Z ' + fatia + '"/></clipPath><clipPath id="hzFatia"><path d="' + fatia + '"/></clipPath></defs>' +
-      '<g clip-path="url(#hzResto)">' + miolo + "</g>" +
-      '<g class="hz-fatia" transform="translate(' + dx + " " + dy + ')"><g clip-path="url(#hzFatia)">' + miolo + "</g></g></svg>";
-
+    var caminhos = fatias.map(function (f) {
+      var a1 = f[0] * Math.PI / 180, a2 = f[1] * Math.PI / 180;
+      return "M0 0 L" + p(a1) + " A" + R + " " + R + " 0 0 1 " + p(a2) + "Z";
+    });
+    var h = cabeca + '<defs><clipPath id="hzResto"><path clip-rule="evenodd" d="M-130 -130H130V130H-130Z ' + caminhos.join(" ") + '"/></clipPath>' +
+      caminhos.map(function (c, i) { return '<clipPath id="hzFatia' + i + '"><path d="' + c + '"/></clipPath>'; }).join("") + "</defs>" +
+      '<g clip-path="url(#hzResto)">' + miolo + "</g>";
+    fatias.forEach(function (f, i) {
+      var meio = (f[0] + f[1]) / 2 * Math.PI / 180;
+      h += '<g class="hz-fatia" transform="translate(' + (Math.cos(meio) * f[2]).toFixed(1) + " " + (Math.sin(meio) * f[2]).toFixed(1) + ')"><g clip-path="url(#hzFatia' + i + ')">' + miolo + "</g></g>";
+    });
+    return h + "</svg>";
   }
 
   /* ---------------- vitrines do cardápio ---------------- */

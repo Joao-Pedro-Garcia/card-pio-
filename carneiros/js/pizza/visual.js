@@ -89,14 +89,14 @@
     if (defsCache) return defsCache;
     var ruido = texturaRuido();
     defsCache =
-      radial("pz-massa", [["0", "#f9dca2"], [".7", "#f0bf72"], [".84", "#e29a45"], [".93", "#c26f28"], ["1", "#8a4414"]]) +
+      radial("pz-massa", [["0", "#f8d491"], [".72", "#f0b866"], [".84", "#e2953f"], [".93", "#b9662a"], ["1", "#7a3a12"]]) +
       radial("pz-massa-crua", [["0", "#f4dfb8"], [".85", "#e9c995"], ["1", "#d8ad6c"]]) +
       radial("pz-molho-tomate", [["0", "#d64a2e"], [".75", "#bd331f"], ["1", "#962313"]]) +
       radial("pz-molho-chocolate", [["0", "#6d3b22"], [".7", "#54291a"], ["1", "#3a1b10"]], "42%", "40%") +
       radial("pz-molho-brigadeiro", [["0", "#82492b"], [".7", "#64341e"], ["1", "#45230f"]], "42%", "40%") +
-      radial("pz-queijo", [["0", "#ffe29a"], [".5", "#f8c95f"], [".85", "#f0ae45"], ["1", "#e39a36"]]) +
-      radial("pz-calabresa", [["0", "#c64c3d"], [".7", "#a8322a"], ["1", "#7a1d18"]], "45%", "40%") +
-      radial("pz-tomate", [["0", "#f47a63"], [".55", "#e2442f"], ["1", "#b42b1c"]]) +
+      radial("pz-queijo", [["0", "#ffd98a"], [".45", "#f8bb57"], [".8", "#ef9838"], ["1", "#de7826"]]) +
+      radial("pz-calabresa", [["0", "#d4573c"], [".55", "#b53524"], [".85", "#8f2115"], ["1", "#5c130a"]], "45%", "42%") +
+      radial("pz-tomate", [["0", "#f26a50"], [".55", "#d93522"], ["1", "#a32314"]]) +
       radial("pz-gema", [["0", "#fbdc66"], ["1", "#e9a51e"]], "40%", "38%") +
       radial("pz-ervilha", [["0", "#b2dc78"], [".6", "#6aa83b"], ["1", "#3f7a22"]], "35%", "32%") +
       radial("pz-pequi", [["0", "#fbd05a"], [".7", "#f2a21c"], ["1", "#d8800d"]], "38%", "35%") +
@@ -107,7 +107,11 @@
       radial("pz-coalho", [["0", "#fbebc0"], [".8", "#f1d796"], ["1", "#d9ae5e"]]) +
       radial("pz-brilho", [["0", "#ffffff", ".55"], ["1", "#ffffff", "0"]]) +
       radial("pz-tostado", [["0", "#8a3a0c", ".9"], [".5", "#c0621a", ".55"], ["1", "#e0902e", "0"]]) +
-      radial("pz-vinheta", [["0", "#000", "0"], [".72", "#000", "0"], ["1", "#2a0f02", ".38"]]) +
+      radial("pz-vinheta", [["0", "#000", "0"], [".7", "#000", "0"], ["1", "#2a0f02", ".5"]], "42%", "40%") +
+      radial("pz-bolha", [["0", "#4e1f06", ".95"], [".4", "#8f3d0e", ".8"], [".75", "#cf7425", ".35"], ["1", "#e8922e", "0"]]) +
+      radial("pz-gordura", [["0", "#e2581a", ".5"], ["1", "#e2581a", "0"]]) +
+      radial("pz-creme", [["0", "#fff4d6", ".9"], [".6", "#ffe9b0", ".5"], ["1", "#ffe9b0", "0"]]) +
+      '<linearGradient id="pz-luz-borda" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset=".45" stop-color="#fff6e0" stop-opacity="0"/><stop offset=".6" stop-color="#3a1404" stop-opacity="0"/><stop offset="1" stop-color="#3a1404" stop-opacity=".55"/></linearGradient>' +
       // massa: relevo de farinha/fermentação iluminado pela esquerda-superior
       '<filter id="pz-f-massa" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="4" result="n"/>' +
@@ -132,7 +136,7 @@
       '<feSpecularLighting in="n" surfaceScale="2" specularConstant=".55" specularExponent="16" lighting-color="#ffe2cf" result="esp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting>' +
       '<feComposite in="esp" in2="SourceAlpha" operator="in" result="espIn"/>' +
       '<feComposite in="SourceGraphic" in2="espIn" operator="arithmetic" k2="1" k3=".45"/></filter>' +
-      '<linearGradient id="pz-folha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa84f"/><stop offset="1" stop-color="#2c6a29"/></linearGradient>' +
+      '<linearGradient id="pz-folha" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9440"/><stop offset=".55" stop-color="#22652a"/><stop offset="1" stop-color="#123f17"/></linearGradient>' +
       '<linearGradient id="pz-bacon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f3220"/><stop offset=".5" stop-color="#b8503a"/><stop offset="1" stop-color="#8f3220"/></linearGradient>' +
       (ruido ? '<pattern id="pz-ruido" patternUnits="userSpaceOnUse" width="48" height="48"><image href="' + ruido + '" width="48" height="48"/></pattern>' : "");
     return defsCache;
@@ -155,9 +159,12 @@
    * ============================================================ */
   var DESENHOS = {
     "calabresa": { modo: "pecas", qtd: 11, raio: 62, dist: 19, grande: true, desenhar: function (r) {
-      var raio = entre(r, 8.2, 9.6), s = "";
-      s += '<ellipse cx="1" cy="1.6" rx="' + n(raio) + '" ry="' + n(raio * 0.93) + '" fill="#5a1a0c" opacity=".22"/>';
-      s += '<ellipse rx="' + n(raio) + '" ry="' + n(raio * 0.93) + '" fill="url(#pz-calabresa)" stroke="#6b1a12" stroke-width=".7"/>';
+      var raio = entre(r, 8.4, 9.8), s = "";
+      s += '<ellipse cx="1.2" cy="1.8" rx="' + n(raio) + '" ry="' + n(raio * 0.94) + '" fill="#3a0e04" opacity=".32"/>';
+      s += '<ellipse rx="' + n(raio) + '" ry="' + n(raio * 0.94) + '" fill="url(#pz-calabresa)" stroke="#4a0f07" stroke-width="1.2"/>';
+      s += '<ellipse cx="' + n(raio * 0.12) + '" cy="' + n(raio * 0.14) + '" rx="' + n(raio * 0.72) + '" ry="' + n(raio * 0.66) + '" fill="#5c130a" opacity=".22"/>';
+      s += '<circle r="' + n(raio * 0.38) + '" fill="url(#pz-gordura)" opacity=".9"/>';
+      for (var c = 0; c < 4; c++) { var ca = r() * TAU; s += '<circle cx="' + n(Math.cos(ca) * raio * 0.9) + '" cy="' + n(Math.sin(ca) * raio * 0.88) + '" r="' + n(entre(r, 0.5, 1.1)) + '" fill="#2a0904" opacity=".7"/>'; }
       for (var i = 0; i < 6; i++) {
         var a = r() * TAU, d = Math.sqrt(r()) * raio * 0.62;
         s += '<ellipse cx="' + n(Math.cos(a) * d) + '" cy="' + n(Math.sin(a) * d) + '" rx="' + n(entre(r, 0.7, 1.5)) + '" ry="' + n(entre(r, 0.5, 1)) + '" fill="#f4bfae" opacity=".8"/>';
@@ -219,8 +226,11 @@
       return s;
     } },
     "manjericao": { modo: "pecas", qtd: 8, raio: 62, dist: 16, desenhar: function (r) {
-      var L = entre(r, 7.5, 10), W = L * entre(r, 0.45, 0.55);
-      return '<path d="M' + n(-L) + ' 0 C ' + n(-L * 0.4) + ' ' + n(-W) + ' ' + n(L * 0.45) + ' ' + n(-W) + ' ' + n(L) + ' 0 C ' + n(L * 0.45) + ' ' + n(W) + ' ' + n(-L * 0.4) + ' ' + n(W) + ' ' + n(-L) + ' 0Z" fill="url(#pz-folha)"/>' +
+      var L = entre(r, 9.5, 12.5), W = L * entre(r, 0.5, 0.6);
+      var folha = 'M' + n(-L) + ' 0 C ' + n(-L * 0.4) + ' ' + n(-W) + ' ' + n(L * 0.45) + ' ' + n(-W) + ' ' + n(L) + ' 0 C ' + n(L * 0.45) + ' ' + n(W) + ' ' + n(-L * 0.4) + ' ' + n(W) + ' ' + n(-L) + ' 0Z';
+      return '<path d="' + folha + '" transform="translate(1.2 1.8)" fill="#1a0a02" opacity=".35"/>' +
+        '<path d="' + folha + '" fill="url(#pz-folha)"/>' +
+        '<path d="M' + n(-L * 0.6) + ' ' + n(-W * 0.35) + ' Q ' + n(-L * 0.05) + ' ' + n(-W * 0.62) + ' ' + n(L * 0.55) + ' ' + n(-W * 0.3) + '" fill="none" stroke="#bde6a8" stroke-width="' + n(W * 0.16) + '" stroke-linecap="round" opacity=".38"/>' +
         '<path d="M' + n(-L * 0.9) + ' 0 Q 0 ' + n(-W * 0.12) + ' ' + n(L * 0.85) + ' 0" fill="none" stroke="#23561f" stroke-width=".55"/>' +
         '<ellipse cx="' + n(-L * 0.15) + '" cy="' + n(-W * 0.4) + '" rx="' + n(L * 0.35) + '" ry="' + n(W * 0.18) + '" fill="#fff" opacity=".15"/>';
     } },
@@ -367,9 +377,14 @@
       var b = r() * TAU, e = entre(r, 86, 94);
       s += '<circle cx="' + n(Math.cos(b) * e) + '" cy="' + n(Math.sin(b) * e) + '" r="' + n(entre(r, 0.4, 0.9)) + '" fill="#fff8ea" opacity=".45"/>';
     }
-    s += '<circle r="90" fill="none" stroke="#ffe9c4" stroke-width="2" opacity=".28"/>';
+    for (var x = 0; x < 30; x++) {
+      var xa = r() * TAU, xd = entre(r, 85, 94.5);
+      s += '<circle cx="' + n(Math.cos(xa) * xd) + '" cy="' + n(Math.sin(xa) * xd) + '" r="' + n(entre(r, 1.2, 3.6)) + '" fill="url(#pz-bolha)" opacity="' + n(entre(r, 0.5, 0.95)) + '"/>';
+    }
+    s += '<circle r="89.5" fill="none" stroke="url(#pz-luz-borda)" stroke-width="11"/>';
+    s += '<path d="M-74 -42 A 86 86 0 0 1 -20 -84" fill="none" stroke="#fff4dc" stroke-width="2.6" stroke-linecap="round" opacity=".35"/>';
     s += '<path d="' + blob(84, 0.01, 22, r) + '" fill="url(#pz-massa-crua)"/>';
-    s += '<circle r="83.6" fill="none" stroke="#7a3e14" stroke-width="2.2" opacity=".22"/>';
+    s += '<circle r="83.4" fill="none" stroke="#6a300c" stroke-width="2.6" opacity=".38"/>';
     if (borda && borda.cor) {
       var rb = gerador("borda" + borda.id), traco = [];
       for (var k = 0; k < 18; k++) traco.push(n(entre(rb, 7, 16)), n(entre(rb, 2, 5)));
@@ -401,10 +416,14 @@
   function PizzaCheese(tipo, comMolho) {
     if (tipo !== "mussarela") return "";
     var r = gerador("queijo" + (comMolho ? "m" : "s")), s = "";
-    s += '<path d="' + blob(77, 0.045, 17, r) + '" fill="url(#pz-queijo)" filter="url(#pz-f-queijo)"/>';
-    for (var i = 0; i < 6; i++) {
-      var a = r() * TAU;
-      s += '<path d="' + blob(entre(r, 3.5, 6), 0.3, 6, r, Math.cos(a) * 76, Math.sin(a) * 76) + '" fill="#f4c867"/>';
+    s += '<path d="' + blob(79.5, 0.06, 19, r) + '" fill="url(#pz-queijo)" filter="url(#pz-f-queijo)"/>';
+    for (var i = 0; i < 11; i++) {
+      var a = r() * TAU, ad = Math.sqrt(r()) * 62;
+      s += '<circle cx="' + n(Math.cos(a) * ad) + '" cy="' + n(Math.sin(a) * ad) + '" r="' + n(entre(r, 5, 11)) + '" fill="url(#pz-creme)"/>';
+    }
+    for (var o = 0; o < 16; o++) {
+      var oa = r() * TAU, od = Math.sqrt(r()) * 72;
+      s += '<circle cx="' + n(Math.cos(oa) * od) + '" cy="' + n(Math.sin(oa) * od) + '" r="' + n(entre(r, 3, 8)) + '" fill="url(#pz-gordura)"/>';
     }
     s += '<circle r="74" fill="url(#pz-ruido)" opacity=".35"/>';
     for (var j = 0; j < 18; j++) {
@@ -421,9 +440,13 @@
       var f = r() * TAU, g = Math.sqrt(r()) * 64;
       s += '<circle cx="' + n(Math.cos(f) * g) + '" cy="' + n(Math.sin(f) * g) + '" r="' + n(entre(r, 1.2, 3.2)) + '" fill="#fff5d6" opacity=".55"/>';
     }
-    for (var q = 0; q < 26; q++) {
-      var qa = r() * TAU, qd = Math.sqrt(r()) * 70, qr = entre(r, 1.8, 4.6);
-      s += '<circle cx="' + n(Math.cos(qa) * qd) + '" cy="' + n(Math.sin(qa) * qd) + '" r="' + n(qr) + '" fill="url(#pz-tostado)" opacity="' + n(entre(r, 0.45, 0.85)) + '"/>';
+    for (var q = 0; q < 80; q++) {
+      var qa = r() * TAU, qd = Math.pow(r(), 0.6) * 76, qr = Math.pow(r(), 2) * 3.4 + 0.7;
+      s += '<circle cx="' + n(Math.cos(qa) * qd) + '" cy="' + n(Math.sin(qa) * qd) + '" r="' + n(qr) + '" fill="url(#pz-bolha)" opacity="' + n(entre(r, 0.55, 1)) + '"/>';
+    }
+    for (var g = 0; g < 26; g++) {
+      var ga = r() * TAU, gd = Math.sqrt(r()) * 70;
+      s += '<circle cx="' + n(Math.cos(ga) * gd) + '" cy="' + n(Math.sin(ga) * gd) + '" r="' + n(entre(r, 0.35, 0.9)) + '" fill="#fffbea" opacity=".8"/>';
     }
     s += '<ellipse cx="-20" cy="-24" rx="30" ry="15" transform="rotate(-25 -20 -24)" fill="url(#pz-brilho)" opacity=".3"/>';
     return s;
@@ -581,7 +604,7 @@
       cortes += '<line x1="' + n(-Math.cos(ang) * 82) + '" y1="' + n(-Math.sin(ang) * 82) + '" x2="' + n(Math.cos(ang) * 82) + '" y2="' + n(Math.sin(ang) * 82) + '"/>';
     }
     partes.push('<circle class="pz-luz" r="96" fill="url(#pz-vinheta)" pointer-events="none"/>');
-    partes.push('<g class="pz-cortes" stroke="#5b2f12" stroke-opacity=".13" stroke-width=".9">' + cortes + "</g>");
+    partes.push('<g class="pz-cortes" stroke="#4a1f08" stroke-opacity=".26" stroke-width="1.1">' + cortes + "</g>");
 
     var total = marca(t + 260);
     if (opcoes.narrarPronta !== false && (animar.cobertura || animar.massa)) etapas.push({ id: "pronta", nome: "Pronta!", atraso: total });
